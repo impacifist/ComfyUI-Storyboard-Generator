@@ -1,4 +1,5 @@
-.sg-panel{--sg-paper:#121418;--sg-surface:#191c22;--sg-ink:#e7e9ee;--sg-line:#30353f;--sg-accent:#e7a07e;--sg-muted:#a2a8b4;--sg-header-height:58px;box-sizing:border-box;width:98vw;height:96dvh;max-width:98vw;max-height:98dvh;padding:0;border:1px solid var(--sg-line);border-radius:10px;background:var(--sg-paper);color:var(--sg-ink);font:13px/1.5 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+.sg-panel{--sg-paper:#121418;--sg-surface:#191c22;--sg-ink:#e7e9ee;--sg-line:#30353f;--sg-accent:#e7a07e;--sg-muted:#a2a8b4;--sg-header-height:58px;accent-color:var(--sg-accent);caret-color:var(--sg-accent);box-sizing:border-box;width:98vw;height:96dvh;max-width:98vw;max-height:98dvh;padding:0;border:1px solid var(--sg-line);border-radius:10px;background:var(--sg-paper);color:var(--sg-ink);font:13px/1.5 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+.sg-panel ::selection{background:#e7a07e3d;color:var(--sg-ink)}
 .sg-panel::backdrop{background:rgb(5 7 10 / 80%)}
 .sg-panel *{box-sizing:border-box}
 .sg-panel [hidden]{display:none!important}
@@ -41,3 +42,4 @@
 .sg-footer{display:flex;gap:10px;align-items:center;border-top:1px solid var(--sg-line);background:var(--sg-paper);padding:12px 0;flex-wrap:wrap}
 .sg-count{margin-right:auto;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.sg-panel{--sg-header-height:102px;width:98vw;height:96dvh;max-width:98vw}.sg-header{padding:8px 12px 0;gap:0 8px;flex-wrap:wrap;align-content:flex-start}.sg-header h2{height:38px;display:flex;align-items:center}.sg-tabs{order:3;flex-basis:100%;height:54px;overflow-x:auto}.sg-tabs .sg-button{flex:1;padding:0 10px;font-size:12px}.sg-close{padding:6px 9px}.sg-clips{padding:14px 12px 0;gap:10px}.sg-filters{grid-template-columns:1fr 1fr;gap:8px}.sg-filters>.sg-button{grid-column:1/-1}.sg-tools{flex-wrap:wrap}.sg-tools input{flex-basis:100%}.sg-tools .sg-button{flex:1;font-size:12px}.sg-clip{padding:12px 10px}.sg-clip-heading{grid-template-columns:18px 42px minmax(0,1fr) 42px;gap:7px}.sg-clip-meta,.sg-preview{margin-left:67px}.sg-footer{gap:8px}.sg-count{flex-basis:100%}.sg-footer .sg-button{flex:1;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.sg-panel *{scroll-behavior:auto!important;transition:none!important}}

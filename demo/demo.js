@@ -2,7 +2,7 @@ import {makeWorkflow} from "./workflow.js";
 
 const copy = {
   sample: ["Interactive sample", "체험용 예시", "体験サンプル"],
-  install: ["Install in ComfyUI ↗", "ComfyUI에 설치 ↗", "ComfyUIにインストール ↗"],
+  install: ["Install in ComfyUI", "ComfyUI에 설치", "ComfyUIにインストール"],
   notice: ["Explore an authored sample. No AI calls, API keys or uploads. Generation and execution require the installed app.", "미리 작성한 예시를 체험합니다. AI 호출·API 키·업로드가 없습니다. 실제 생성과 실행은 설치한 앱에서 가능합니다.", "事前に作成したサンプルを体験できます。AI呼び出し・APIキー・アップロードはありません。実際の生成と実行にはアプリのインストールが必要です。"],
   scenario: ["SAMPLE SCENARIO", "예시 설정", "サンプル設定"], reset: ["Reset", "초기화", "リセット"],
   duration: ["Duration", "길이", "長さ"], shots: ["Shots", "컷 수", "カット数"],
@@ -11,12 +11,12 @@ const copy = {
   story: ["Storyboard", "콘티", "ストーリーボード"], prompts: ["Video prompts", "영상 프롬프트", "動画プロンプト"], nodes: ["STRING nodes", "STRING 노드", "STRINGノード"],
   storyTitle: ["A story, shot by shot", "컷으로 살펴보는 이야기", "カットごとに見る物語"],
   storyHelp: ["Open a shot to inspect its acting, dialogue and camera direction.", "컷을 눌러 행동·대사·카메라 연출을 확인하세요.", "カットを開いて演技・セリフ・カメラ演出を確認できます。"],
-  seePrompts: ["See video prompts →", "영상 프롬프트 보기 →", "動画プロンプトを見る →"],
+  seePrompts: ["See video prompts", "영상 프롬프트 보기", "動画プロンプトを見る"],
   promptsTitle: ["From shots to video prompts", "콘티를 영상 프롬프트로", "カットから動画プロンプトへ"],
   promptHelp: ["Compare sample outputs built with the real formatter. Model choice changes the syntax.", "실제 변환 코드로 구성한 예시입니다. 모델을 바꾸면 해당 형식의 프롬프트를 볼 수 있습니다.", "実際の整形コードで構成したサンプルです。モデルを変えると対応する形式のプロンプトを確認できます。"],
   downloadTxt: ["Download TXT", "TXT 다운로드", "TXTをダウンロード"], model: ["Video model", "영상 모델", "動画モデル"],
   clipLength: ["Maximum clip length", "클립 최대 길이", "クリップの最大長"],
-  addNodes: ["Add selected clips as nodes →", "선택한 클립을 노드로 추가 →", "選択クリップをノードに追加 →"],
+  addNodes: ["Add selected clips as nodes", "선택한 클립을 노드로 추가", "選択クリップをノードに追加"],
   nodesTitle: ["One clip. One STRING output.", "클립마다 하나의 STRING 출력", "クリップごとにSTRING出力"],
   nodeHelp: ["Connection preview: saved prompt → Preview Any. Video sampling is not running in this page.", "연결 미리보기: 저장된 프롬프트 → Preview Any. 이 페이지에서 영상 샘플링을 실행하지 않습니다.", "接続プレビュー：保存したプロンプト → Preview Any。このページでは動画のサンプリングは実行しません。"],
   exportWorkflow: ["Download workflow JSON", "워크플로우 JSON 다운로드", "ワークフローJSONをダウンロード"],

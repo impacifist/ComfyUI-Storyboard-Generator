@@ -4,7 +4,10 @@
   --bg: #121418; --paper: #191c22; --ink: #e7e9ee; --muted: #a2a8b4;
   --line: #30353f; --green: #e7a07e; --lime: #322820; --accent: #e7a07e;
   --warning: #edbc7c; --radius: 8px;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
 }
+::selection { background: #e7a07e3d; color: var(--ink); }
 body.comfy-workbench { font: 13px/1.55 "Segoe UI", "Malgun Gothic", system-ui, sans-serif; background: var(--bg); }
 .comfy-workbench .shell { margin: 0; }
 .comfy-workbench .topbar {
@@ -29,7 +32,7 @@ body.comfy-workbench { font: 13px/1.55 "Segoe UI", "Malgun Gothic", system-ui, s
 }
 .comfy-workbench :is(input, textarea, select):focus { border-color: var(--accent); box-shadow: 0 0 0 2px #e7a07e1c; }
 .comfy-workbench :is(input, textarea)::placeholder { color: #858e9d; }
-.comfy-workbench :is(button, a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.comfy-workbench :is(button, a, summary, input[type="checkbox"], input[type="file"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .comfy-workbench :is(.quiet, .text-button) { color: #c5cad4; }
 .comfy-workbench :is(.quiet, .text-button):hover { background: #272c35; }
 .comfy-workbench .secondary { background: #20242c; color: var(--ink); border: 1px solid var(--line); }
@@ -178,9 +181,10 @@ body.comfy-workbench { font: 13px/1.55 "Segoe UI", "Malgun Gothic", system-ui, s
 .comfy-workbench .sg-ref-help { margin: 6px 0 10px; }
 .comfy-workbench .sg-ref-toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .comfy-workbench .sg-ref-toolbar .secondary { padding: 6px 12px; font-size: 12px; }
-.comfy-workbench .sg-ref-list { display: grid; gap: 10px; }
+.comfy-workbench .sg-ref-list { display: grid; gap: 0; }
 .comfy-workbench .sg-ref-empty { margin: 0; }
-.comfy-workbench .sg-ref-card { background: #14171c; border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: grid; gap: 8px; }
+.comfy-workbench .sg-ref-card { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0; display: grid; gap: 8px; }
+.comfy-workbench .sg-ref-card:first-child { padding-top: 10px; }
 .comfy-workbench .sg-ref-card-head { display: flex; align-items: center; gap: 10px; }
 .comfy-workbench .sg-ref-thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); background: #0e1014; flex: 0 0 48px; }
 .comfy-workbench .sg-ref-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Try the ComfyUI Storyboard Generator sample: explore characters and shots, compare video prompts and export connected STRING nodes.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Storyboard Generator · Interactive sample</title>
+  <title>Storyboard Generator — Interactive sample</title>
   <link rel="stylesheet" href="./demo.css">
   <script src="./demo.js" type="module"></script>
 </head>
@@ -15,10 +15,10 @@
     <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▦</span><span>Storyboard Generator<small>ComfyUI</small></span></a>
     <div class="header-actions"><span class="sample-badge" data-copy="sample">Interactive sample</span>
       <label class="language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg><select id="language" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select></label>
-      <a class="button install" href="https://github.com/impacifist/ComfyUI-Storyboard-Generator#readme" data-copy="install">Install in ComfyUI ↗</a>
+      <a class="button install" href="https://github.com/impacifist/ComfyUI-Storyboard-Generator#readme" data-copy="install">Install in ComfyUI</a>
     </div>
   </header>
-  <div class="demo-notice"><span class="status-dot" aria-hidden="true"></span><p data-copy="notice">Explore an authored sample. No AI calls, API keys or uploads. Generation and execution require the installed app.</p></div>
+  <div class="demo-notice"><p data-copy="notice">Explore an authored sample. No AI calls, API keys or uploads. Generation and execution require the installed app.</p></div>
   <div class="layout">
     <aside class="inspector" aria-labelledby="scenario-title">
       <div class="section-heading"><span class="eyebrow" data-copy="scenario">SAMPLE SCENARIO</span><button id="reset" class="quiet" data-copy="reset">Reset</button></div>
@@ -35,14 +35,14 @@
         <button id="tab-nodes" role="tab" aria-selected="false" aria-controls="nodes-panel" data-copy="nodes" tabindex="-1">STRING nodes</button>
       </nav>
       <section id="story-panel" role="tabpanel" aria-labelledby="tab-story">
-        <div class="workspace-heading"><div><h2 data-copy="storyTitle">A story, shot by shot</h2><p class="muted" data-copy="storyHelp">Open a shot to inspect its acting, dialogue and camera direction.</p></div><button id="next" class="primary" data-copy="seePrompts">See video prompts →</button></div>
+        <div class="workspace-heading"><div><h2 data-copy="storyTitle">A story, shot by shot</h2><p class="muted" data-copy="storyHelp">Open a shot to inspect its acting, dialogue and camera direction.</p></div><button id="next" class="primary" data-copy="seePrompts">See video prompts</button></div>
         <div id="shots" class="shot-grid"></div>
       </section>
       <section id="prompts-panel" role="tabpanel" aria-labelledby="tab-prompts" hidden>
         <div class="workspace-heading"><div><h2 data-copy="promptsTitle">From shots to video prompts</h2><p class="muted" data-copy="promptHelp">Compare sample outputs built with the real formatter. Model choice changes the syntax.</p></div><button id="download-txt" class="secondary" data-copy="downloadTxt">Download TXT</button></div>
         <div class="controls"><label><span data-copy="model">Video model</span><select id="model"><option value="minimax-h3-text">MiniMax H3</option><option value="seedance-2-text">Seedance 2.0</option><option value="ltx-2.5-text">LTX 2.5</option></select></label><label><span data-copy="clipLength">Maximum clip length</span><select id="limit"><option value="15">15s</option><option value="10">10s</option></select></label><div class="control-summary" id="clip-summary"></div></div>
         <div id="timeline" class="timeline" aria-label="Clip plan"></div><div id="clips" class="clips"></div>
-        <div class="action-bar"><p id="selection-count" class="muted"></p><button id="add-nodes" class="primary" data-copy="addNodes">Add selected clips as nodes →</button></div>
+        <div class="action-bar"><p id="selection-count" class="muted"></p><button id="add-nodes" class="primary" data-copy="addNodes">Add selected clips as nodes</button></div>
       </section>
       <section id="nodes-panel" role="tabpanel" aria-labelledby="tab-nodes" hidden>
         <div class="workspace-heading"><div><h2 data-copy="nodesTitle">One clip. One STRING output.</h2><p class="muted" data-copy="nodeHelp">Connection preview: saved prompt → Preview Any. Video sampling is not running in this page.</p></div><button id="export-workflow" class="secondary" data-copy="exportWorkflow">Download workflow JSON</button></div>

@@ -32,7 +32,7 @@
       "What happens between the characters, and what has changed when the scene ends?",
       "人物の間で何が起こり、場面が終わったとき何が変わっているでしょうか？"
     ],
-    advanced: ["컷별 연출 지시 · 고급", "Per-shot direction · advanced", "カット別演出指示・詳細"],
+    advanced: ["컷별 연출 지시", "Per-shot direction", "カット別演出指示"],
     repairNotice: [
       "검증 오류를 1회 보완해 콘티를 저장했습니다. 보완 내역은 생성 출처에서 확인할 수 있습니다.",
       "The storyboard was repaired once and saved. Repair details are listed in its generation notes.",
@@ -62,6 +62,28 @@
   endingLabel.hidden = true;
   if (situationLabel) situationLabel.hidden = true;
   if (situationInput) situationInput.removeAttribute("required");
+
+  // Replace the default blank form's gendered IDs (girl_1, girl_2) with neutral
+  // character_1, character_2 while preserving IDs of loaded/imported projects.
+  if (typeof buildCharacters === "function") {
+    const previousBuildCharacters = buildCharacters;
+    buildCharacters = function(characters = [{id: "character_1"}, {id: "character_2"}]) {
+      return previousBuildCharacters(characters);
+    };
+  }
+  const initialChars = document.querySelectorAll("#characters .character");
+  if (initialChars.length === 2) {
+    const id0 = briefForm.elements.namedItem("c0_id");
+    const id1 = briefForm.elements.namedItem("c1_id");
+    const emptyBlank = ["name", "personality", "speech", "gender", "age", "desire", "fear", "habit", "fixed"].every(
+      (key) => !String(briefForm.elements.namedItem(`c0_${key}`)?.value || "").trim()
+        && !String(briefForm.elements.namedItem(`c1_${key}`)?.value || "").trim()
+    );
+    if (emptyBlank && id0?.value === "girl_1" && id1?.value === "girl_2") {
+      id0.value = "character_1";
+      id1.value = "character_2";
+    }
+  }
 
   const field = document.createElement("label");
   field.className = "sg-direction-field";

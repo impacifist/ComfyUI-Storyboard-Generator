@@ -13,7 +13,7 @@
   const ALLOWED_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
 
   const copy = {
-    summary: ["레퍼런스 이미지 · 멀티모달", "Reference images · multimodal", "参照画像・マルチモーダル"],
+    summary: ["레퍼런스 이미지", "Reference images", "参照画像"],
     help: [
       "캐릭터 외형·의상과 배경 이미지를 올리고 대상을 지정하면 AI가 이미지를 직접 보고 콘티에 반영합니다. 저장 시 변환 탭에도 자동으로 이어집니다.",
       "Attach character or background images and assign each target. Multimodal AI inspects them during storyboard creation, and saving carries them into Convert.",
@@ -176,7 +176,7 @@
       actions.className = "sg-ref-actions";
       const up = document.createElement("button");
       up.type = "button"; up.className = "quiet"; up.textContent = "↑";
-      up.title = pick("moveUp"); up.disabled = index === 0;
+      up.title = pick("moveUp"); up.setAttribute("aria-label", `${pick("moveUp")} (${badge.textContent})`); up.disabled = index === 0;
       up.addEventListener("click", () => {
         if (index === 0) return;
         [draftRefs[index - 1], draftRefs[index]] = [draftRefs[index], draftRefs[index - 1]];
@@ -185,7 +185,7 @@
       });
       const down = document.createElement("button");
       down.type = "button"; down.className = "quiet"; down.textContent = "↓";
-      down.title = pick("moveDown"); down.disabled = index === draftRefs.length - 1;
+      down.title = pick("moveDown"); down.setAttribute("aria-label", `${pick("moveDown")} (${badge.textContent})`); down.disabled = index === draftRefs.length - 1;
       down.addEventListener("click", () => {
         if (index >= draftRefs.length - 1) return;
         [draftRefs[index + 1], draftRefs[index]] = [draftRefs[index], draftRefs[index + 1]];
@@ -194,7 +194,7 @@
       });
       const del = document.createElement("button");
       del.type = "button"; del.className = "quiet"; del.textContent = "×";
-      del.title = pick("remove");
+      del.title = pick("remove"); del.setAttribute("aria-label", `${pick("remove")} (${badge.textContent})`);
       del.addEventListener("click", () => {
         draftRefs.splice(index, 1);
         dirty = true;
