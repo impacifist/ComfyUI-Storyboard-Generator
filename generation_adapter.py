@@ -185,8 +185,10 @@ def _generate_with_repair(generate, provider, model, system, user, schema, conte
 
 
 def install():
+    global ORIGINAL_GENERATE_JSON
     if getattr(providers, "_comfy_story_generation_repair_installed", False):
         return
+    ORIGINAL_GENERATE_JSON = providers.generate_json
 
     def wrapped(provider, model, system, user, schema):
         context = CURRENT.get()

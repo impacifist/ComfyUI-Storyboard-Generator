@@ -11,12 +11,16 @@
   const shotCountInput = briefForm.elements.namedItem("shot_count");
   const titleInput = briefForm.elements.namedItem("title");
   const styleInput = briefForm.elements.namedItem("style");
+  const situationInput = briefForm.elements.namedItem("situation");
+  const situationLabel = situationInput?.closest("label");
+  const worldTab = document.getElementById("tab-world");
   const intentLabel = intentInput?.closest("label");
   const endingLabel = endingInput?.closest("label");
   const styleLabel = styleInput?.closest("label");
   if (!intentInput || !endingInput || !shotCountInput || !intentLabel || !endingLabel) return;
 
   const copy = {
+    worldTab: ["장소와 배경", "Place & setting", "場所と背景"],
     direction: ["이야기 전개와 결말", "Story development and ending", "物語の展開と結末"],
     directionHelp: [
       "전개와 도달할 결말을 한 번에 적어주세요. 마지막 줄은 원하는 결말로도 전달됩니다.",
@@ -56,6 +60,8 @@
 
   intentLabel.hidden = true;
   endingLabel.hidden = true;
+  if (situationLabel) situationLabel.hidden = true;
+  if (situationInput) situationInput.removeAttribute("required");
 
   const field = document.createElement("label");
   field.className = "sg-direction-field";
@@ -183,6 +189,7 @@
   }
 
   function applyCopy() {
+    if (worldTab) worldTab.textContent = pick("worldTab");
     caption.textContent = pick("direction");
     direction.placeholder = pick("directionPlaceholder");
     directionHelp.textContent = pick("directionHelp");
@@ -239,7 +246,14 @@
       throw new Error(pick("emptyDirection"));
     }
     syncHidden();
-    return previousValidate();
+    const savedSituation = situationInput ? situationInput.value : "";
+    const bypassed = Boolean(situationInput && !savedSituation.trim());
+    if (bypassed) situationInput.value = "-";
+    try {
+      return previousValidate();
+    } finally {
+      if (bypassed) situationInput.value = savedSituation;
+    }
   };
 
   direction.addEventListener("input", () => { syncHidden(); dirty = true; });

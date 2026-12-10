@@ -19,7 +19,8 @@ MAX_BODY = 16_000_000
 GET_PATHS = {"/config", "/guides", "/example", "/catalog", "/diagnostics"}
 POST_PATHS = {"/settings", "/generate", "/generation/accept", "/validate", "/review", "/export", "/library/list", "/library/save",
               "/library/load", "/library/delete", "/library/restore", "/references/upload", "/references/save",
-              "/conversion/plan", "/conversion/request", "/conversion/compile", "/ollama/unload", "/diagnostics/clear"}
+              "/draft-references/upload", "/conversion/plan", "/conversion/request", "/conversion/compile",
+              "/ollama/unload", "/diagnostics/clear"}
 
 
 def allowed(request):
@@ -53,7 +54,7 @@ async def api_route(request):
                 raise LookupError()
             if request.content_type != "application/json":
                 return response({"error": "JSON requests only."}, 415)
-            limit = 6_800_000 if path == "/references/upload" else MAX_BODY
+            limit = 6_800_000 if path in ("/references/upload", "/draft-references/upload") else MAX_BODY
             if request.content_length is not None and request.content_length > limit:
                 return response({"error": "Request too large."}, 413)
             content = bytearray()
@@ -68,6 +69,13 @@ async def api_route(request):
             if path.startswith("/references/image/"):
                 asset = await asyncio.to_thread(references.asset, path.rsplit("/", 1)[-1])
                 return web.Response(body=asset["data"], content_type=asset["mime"], headers={"Cache-Control": "no-store"})
+            if path.startswith("/draft-references/image/"):
+                asset = await asyncio.to_thread(service.multimodal_references.load_asset_bytes, path.rsplit("/", 1)[-1])
+                return web.Response(
+                    body=asset["data"],
+                    content_type=asset["mime"],
+                    headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
+                )
             if path.startswith("/conversion/package/"):
                 data = await asyncio.to_thread(references.package, path.rsplit("/", 1)[-1])
                 return web.Response(body=data, content_type="application/zip", headers={"Cache-Control": "no-store"})
@@ -96,15 +104,15 @@ async def studio_route(request):
     asset = request.match_info.get("asset", "") or "index.html"
     files = {"index.html": "text/html", "app.js": "text/javascript", "i18n.js": "text/javascript",
              "translations.js": "text/javascript", "style.css": "text/css", "bridge.js": "text/javascript", "diagnostics.js": "text/javascript",
-             "workbench.js": "text/javascript", "direction.js": "text/javascript", "studio.css": "text/css"}
+             "workbench.js": "text/javascript", "direction.js": "text/javascript", "references.js": "text/javascript", "studio.css": "text/css"}
     if asset not in files:
         return response({"error": "Not found."}, 404)
-    path = ROOT / "panel" / asset if asset in ("bridge.js", "workbench.js", "direction.js", "studio.css") else service.VENDOR / "web" / asset
+    path = ROOT / "panel" / asset if asset in ("bridge.js", "workbench.js", "direction.js", "references.js", "studio.css") else service.VENDOR / "web" / asset
     text = path.read_text(encoding="utf-8")
     if asset == "index.html":
         for name in ("style.css", "translations.js", "i18n.js", "app.js", "diagnostics.js"):
             text = text.replace('"/' + name + '"', '"' + PREFIX + '/studio/' + name + '"')
-        text = text.replace("</head>", f'<link rel="stylesheet" href="{PREFIX}/studio/studio.css"><script src="{PREFIX}/studio/bridge.js" defer></script><script src="{PREFIX}/studio/workbench.js" defer></script><script src="{PREFIX}/studio/direction.js" defer></script></head>')
+        text = text.replace("</head>", f'<link rel="stylesheet" href="{PREFIX}/studio/studio.css"><script src="{PREFIX}/studio/bridge.js" defer></script><script src="{PREFIX}/studio/workbench.js" defer></script><script src="{PREFIX}/studio/direction.js" defer></script><script src="{PREFIX}/studio/references.js" defer></script></head>')
         text = text.replace("<title>Persona Storyboard</title>", "<title>Storyboard Studio</title>")
     if asset in ("app.js", "diagnostics.js"):
         text = text.replace("/api/", PREFIX + "/api/")

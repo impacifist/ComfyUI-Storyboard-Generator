@@ -37,9 +37,11 @@ class RouteTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('/storyboard-generator/studio/diagnostics.js', body)
         self.assertIn('/storyboard-generator/studio/workbench.js', body)
         self.assertIn('/storyboard-generator/studio/direction.js', body)
+        self.assertIn('/storyboard-generator/studio/references.js', body)
         self.assertIn('/storyboard-generator/studio/studio.css', body)
         self.assertEqual((await self.client.get(routes.PREFIX + "/studio/workbench.js")).status, 200)
         self.assertEqual((await self.client.get(routes.PREFIX + "/studio/direction.js")).status, 200)
+        self.assertEqual((await self.client.get(routes.PREFIX + "/studio/references.js")).status, 200)
         self.assertEqual((await self.client.get(routes.PREFIX + "/studio/studio.css")).status, 200)
         self.assertIn("frame-ancestors 'self'", response.headers["Content-Security-Policy"])
         response = await self.client.get(routes.PREFIX + "/studio/app.js")
@@ -93,3 +95,21 @@ class RouteTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(service, "dispatch", side_effect=service.BusyError("busy")):
             response = await self.client.post(routes.PREFIX + "/api/generate", json={})
             self.assertEqual(response.status, 409)
+
+    async def test_draft_reference_upload_and_image_route(self):
+        png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aD1sAAAAASUVORK5CYII="
+        uploaded = await self.client.post(
+            routes.PREFIX + "/api/draft-references/upload",
+            json={"name": "hero.png", "data": png},
+        )
+        self.assertEqual(uploaded.status, 200)
+        asset = (await uploaded.json())["asset"]
+        fetched = await self.client.get(routes.PREFIX + "/api/draft-references/image/" + asset["id"])
+        self.assertEqual(fetched.status, 200)
+        self.assertEqual(fetched.content_type, "image/png")
+        self.assertTrue((await fetched.read()).startswith(b"\x89PNG\r\n\x1a\n"))
+        forbidden = await self.client.get(
+            routes.PREFIX + "/api/draft-references/image/" + asset["id"],
+            headers={"Origin": "https://evil.example"},
+        )
+        self.assertEqual(forbidden.status, 403)

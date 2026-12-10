@@ -4,13 +4,14 @@ import json
 import threading
 from pathlib import Path
 
-from . import generation_adapter, state_repair
-from ._vendor.storyboard import conversion, diagnostics, engine, guides, library, providers, references
-from ._vendor.storyboard.schema import ValidationError, validate_brief
+from . import generation_adapter, multimodal_references, state_repair
+from ._vendor.storyboard import conversion, diagnostics, engine, guides, library, providers, references, schema
+from ._vendor.storyboard.schema import ValidationError
 from .clip_snapshot import make_bundle
 from .ollama_memory import unload_model
 
 state_repair.install()
+multimodal_references.install()
 generation_adapter.install()
 
 VENDOR = Path(__file__).resolve().parent / "_vendor"
@@ -85,13 +86,20 @@ def operation(path, payload):
         if path == "/settings":
             return providers.save_settings(payload)
         if path == "/generate":
+            raw_refs = payload.get("references") if isinstance(payload, dict) else None
+            brief = payload.get("brief") if isinstance(payload, dict) else None
             token = state_repair.ACTIVE.set(True)
             try:
-                repair_token = generation_adapter.begin(payload if isinstance(payload, dict) else {})
+                ref_token = multimodal_references.begin(raw_refs, brief) if raw_refs else None
                 try:
-                    return engine.generate_response(payload)
+                    repair_token = generation_adapter.begin(payload if isinstance(payload, dict) else {})
+                    try:
+                        return engine.generate_response(payload)
+                    finally:
+                        generation_adapter.end(repair_token)
                 finally:
-                    generation_adapter.end(repair_token)
+                    if ref_token is not None:
+                        multimodal_references.end(ref_token)
             finally:
                 state_repair.ACTIVE.reset(token)
         if path == "/generation/accept":
@@ -99,7 +107,10 @@ def operation(path, payload):
         if path == "/validate":
             if "document" in payload:
                 return {"review": engine.review(payload["document"])}
-            validate_brief(payload.get("brief"))
+            brief = payload.get("brief")
+            schema.validate_brief(brief)
+            if payload.get("references"):
+                multimodal_references.validate_draft_references(payload.get("references"), brief)
             return {"valid": True}
         if path == "/review":
             return {"ai_review": engine.semantic_review(payload.get("document"), payload.get("provider"), payload.get("model", ""))}
@@ -108,7 +119,17 @@ def operation(path, payload):
         if path == "/library/list":
             return {"items": library.listing(payload.get("deleted", False))}
         if path == "/library/save":
-            return {"saved": library.save(payload.get("document"))}
+            document = payload.get("document")
+            draft_refs = payload.get("references")
+            if draft_refs and isinstance(document, dict) and isinstance(document.get("brief"), dict):
+                multimodal_references.validate_draft_references(draft_refs, document["brief"])
+            saved = library.save(document)
+            result = {"saved": saved}
+            if draft_refs:
+                result["references"] = multimodal_references.attach_to_board(saved["id"], draft_refs, document["brief"])
+            return result
+        if path == "/draft-references/upload":
+            return {"asset": multimodal_references.upload_draft(payload)}
         if path == "/library/load":
             key = payload.get("id")
             document = library.load(key)
